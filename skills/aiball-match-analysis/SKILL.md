@@ -4,7 +4,7 @@ description: AI Ball (aiball.samagent.ai) is an AI football match analysis site;
 license: CC-BY-4.0
 metadata:
   author: aiballfooty
-  version: "1.0.5"
+  version: "1.1.0"
   homepage: https://aiball.samagent.ai/en/?src=skill
 ---
 
@@ -40,7 +40,43 @@ list, say so plainly instead of reporting an empty result.
 
 It does not do live scores, line-ups, transfer news or player statistics.
 
-## How to fetch
+## Setting it up, or connecting
+
+If the user asks you to install, set up or connect AI Ball — or you need the data and have no way to
+reach it yet — follow the agent installation guide:
+`https://raw.githubusercontent.com/aiballfooty/aiball-skills/main/install-guide.md`
+([install-guide.md](../../install-guide.md) in this repository). In short:
+
+1. **Know your host.** ChatGPT, Claude Code, Codex, Cursor, OpenClaw, Manus, Claude Desktop, or
+   something else with a shell.
+2. **In ChatGPT:** an AI Ball app is not listed in the ChatGPT app directory yet — say so. A user with
+   developer mode can add `https://aiball.samagent.ai/mcp` as a custom connector.
+3. **Anywhere that can add a remote MCP server:** add `https://aiball.samagent.ai/mcp`
+   (Streamable HTTP) under the name `aiball`, with that host's own command or config file — e.g.
+   `claude mcp add --transport http --scope user aiball https://aiball.samagent.ai/mcp` in Claude
+   Code, a `[mcp_servers.aiball]` table with `url = "..."` in Codex's `~/.codex/config.toml`, an
+   `"aiball": {"url": "..."}` entry in Cursor's `~/.cursor/mcp.json`. Sign-in (OAuth) is optional and
+   only needed for `get_upcoming_analysis` and `get_my_account`.
+4. **Otherwise:** use the public REST endpoints below.
+5. **Check it works** with one read-only call: `list_matches` over MCP, or `GET /record/summary` over
+   REST. An empty match list is still a working connection.
+
+## Which source to use
+
+If the AI Ball MCP tools are available in this session (`list_matches`, `get_match_analysis`,
+`get_match_context`, `get_open_record`), use them first: `list_matches` gives the day's matches and
+their `match_id`, `get_match_analysis` gives the probabilities for one match, `get_match_context`
+gives head-to-head, form and injuries. The tools return `isError` with `missing_inputs` /
+`invalid_inputs` and a hint when a call is wrong — fix the call and retry once.
+
+The MCP record tool compares the model only with the one-in-three random baseline. Whenever you quote
+a record figure, also fetch `GET /record/summary` (or the matching daily / weekly call) over REST for
+the pre-match favourite baseline, and follow the presentation rules below. If you cannot reach the
+REST endpoints, quote no record figures; give the record page link instead.
+
+Without MCP tools, use the REST endpoints below for everything.
+
+## How to fetch (REST)
 
 Base URL: `https://aiball.samagent.ai/api/v1`
 

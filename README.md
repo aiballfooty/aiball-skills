@@ -18,6 +18,29 @@ It reads AI Ball's public, read-only JSON endpoints. No account, no API key, not
 
 ## Install
 
+**One prompt, any agent.** Paste this into Claude Code, Codex, Cursor, OpenClaw, Manus or another
+agent. It works out which host it is in, connects AI Ball's remote MCP server with that host's own
+config (or falls back to the public REST endpoints), and makes one read-only test call:
+
+```text
+Set up AI Ball football data for me by following https://raw.githubusercontent.com/aiballfooty/aiball-skills/main/install-guide.md
+```
+
+The guide itself: [install-guide.md](install-guide.md). Host-specific pages:
+[Cursor](docs/cursor.md) · [Manus](docs/manus.md).
+
+**Remote MCP server:** `https://aiball.samagent.ai/mcp` (Streamable HTTP). Four tools need no account
+(`list_matches`, `get_match_analysis`, `get_match_context`, `get_open_record`); two need an AI Ball
+sign-in through OAuth (`get_upcoming_analysis`, `get_my_account`). In Claude Code:
+
+```bash
+claude mcp add --transport http --scope user aiball https://aiball.samagent.ai/mcp
+```
+
+An AI Ball app is not listed in the ChatGPT app directory yet.
+
+### Install the skill
+
 **Any agent that supports skills** (Claude Code, Codex, Cursor, Gemini CLI, Copilot and others):
 
 ```bash
@@ -61,14 +84,15 @@ codex plugin add aiball-football-analysis@aiball
 
 ## Data and privacy
 
-The skill only sends plain GET requests to `https://aiball.samagent.ai/api/v1/record/…` — the same data
+The skill only sends plain GET requests to `https://aiball.samagent.ai/api/v1/record/…`, or read-only
+calls to the MCP server at `https://aiball.samagent.ai/mcp` if you connected it — the same data
 shown on the [open record page](https://aiball.samagent.ai/en/record?src=gh). It sends no personal
 information. The site's privacy policy: https://aiball.samagent.ai/en/privacy
 
 ## Repository contents
 
-This repository contains documentation only: the skill's instructions (`SKILL.md`), an API reference
-and plugin metadata. AI Ball's models and data stay on its own servers.
+This repository contains documentation only: the skill's instructions (`SKILL.md`), an API reference,
+the agent installation guide, host setup pages and plugin metadata. AI Ball's models and data stay on its own servers.
 
 ## Related
 

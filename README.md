@@ -29,12 +29,12 @@ Set up AI Ball football data for me by following https://raw.githubusercontent.c
 The guide itself: [install-guide.md](install-guide.md). Host-specific pages:
 [Cursor](docs/cursor.md) · [Manus](docs/manus.md).
 
-**Remote MCP server:** `https://aiball.samagent.ai/mcp` (Streamable HTTP). Four tools need no account
-(`list_matches`, `get_match_analysis`, `get_match_context`, `get_open_record`); two need an AI Ball
-sign-in through OAuth (`get_upcoming_analysis`, `get_my_account`). In Claude Code:
+**Remote MCP server:** `https://aiball.samagent.ai/api/mcp/public` (Streamable HTTP). Four tools, no account
+or sign-in needed, read-only (`list_matches`, `get_match_analysis`, `get_match_context`,
+`get_open_record`). In Claude Code:
 
 ```bash
-claude mcp add --transport http --scope user aiball https://aiball.samagent.ai/mcp
+claude mcp add --transport http --scope user aiball https://aiball.samagent.ai/api/mcp/public
 ```
 
 **Gemini CLI:** this repository is also a Gemini CLI extension (it bundles the same skill):
@@ -91,7 +91,7 @@ codex plugin add aiball-football-analysis@aiball
 ## Data and privacy
 
 The skill only sends plain GET requests to `https://aiball.samagent.ai/api/v1/record/…`, or read-only
-calls to the MCP server at `https://aiball.samagent.ai/mcp` if you connected it — the same data
+calls to the MCP server at `https://aiball.samagent.ai/api/mcp/public` if you connected it — the same data
 shown on the [open record page](https://aiball.samagent.ai/en/record?src=gh). It sends no personal
 information. The site's privacy policy: https://aiball.samagent.ai/en/privacy
 

@@ -4,7 +4,7 @@ description: AI Ball (aiball.samagent.ai) is an AI football match analysis site;
 license: CC-BY-4.0
 metadata:
   author: aiballfooty
-  version: "1.2.0"
+  version: "1.3.0"
   homepage: https://aiball.samagent.ai/en/?src=skill
 ---
 
@@ -50,13 +50,13 @@ reach it yet — follow the agent installation guide:
 1. **Know your host.** ChatGPT, Claude Code, Codex, Cursor, OpenClaw, Manus, Claude Desktop, or
    something else with a shell.
 2. **In ChatGPT:** an AI Ball app is not listed in the ChatGPT app directory yet — say so. A user with
-   developer mode can add `https://aiball.samagent.ai/mcp` as a custom connector.
-3. **Anywhere that can add a remote MCP server:** add `https://aiball.samagent.ai/mcp`
+   developer mode can add `https://aiball.samagent.ai/api/mcp/public` as a custom connector.
+3. **Anywhere that can add a remote MCP server:** add `https://aiball.samagent.ai/api/mcp/public`
    (Streamable HTTP) under the name `aiball`, with that host's own command or config file — e.g.
-   `claude mcp add --transport http --scope user aiball https://aiball.samagent.ai/mcp` in Claude
+   `claude mcp add --transport http --scope user aiball https://aiball.samagent.ai/api/mcp/public` in Claude
    Code, a `[mcp_servers.aiball]` table with `url = "..."` in Codex's `~/.codex/config.toml`, an
-   `"aiball": {"url": "..."}` entry in Cursor's `~/.cursor/mcp.json`. Sign-in (OAuth) is optional and
-   only needed for `get_upcoming_analysis` and `get_my_account`.
+   `"aiball": {"url": "..."}` entry in Cursor's `~/.cursor/mcp.json`. The server has four tools, no
+   account or sign-in needed, read-only.
 4. **Otherwise:** use the public REST endpoints below.
 5. **Check it works** with one read-only call: `list_matches` over MCP, or `GET /record/summary` over
    REST. An empty match list is still a working connection.

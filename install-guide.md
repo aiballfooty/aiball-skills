@@ -11,7 +11,7 @@ Set up AI Ball football data for me by following https://raw.githubusercontent.c
 
 **Agent: everything below is addressed to you.** Work through the steps in order. Every step is
 read-only on AI Ball's side: you add a connection to a public data service and make one test call.
-No account, API key or payment is needed for the setup or for the four public tools.
+No account, API key or payment is needed for the setup or for the four tools.
 
 ## What you are connecting
 
@@ -21,20 +21,20 @@ next to the final scores.
 
 | Way in | Address | Needs sign-in |
 |---|---|---|
-| Remote MCP server (Streamable HTTP) | `https://aiball.samagent.ai/mcp` | No, for 4 tools; yes (OAuth 2.1) for 2 |
+| Remote MCP server (Streamable HTTP) | `https://aiball.samagent.ai/api/mcp/public` | No |
 | Public REST (read-only JSON) | `https://aiball.samagent.ai/api/v1/record/...` | No |
 | OpenAPI description of the REST | `https://aiball.samagent.ai/openapi.json` | No — being rolled out; if it returns 404, use the MCP endpoint or the REST paths in this guide |
 
 MCP tools:
 
-| Tool | Sign-in | What it returns |
-|---|---|---|
-| `list_matches` | no | Matches on one calendar day, with `match_id`. Start here. |
-| `get_match_analysis` | no | Home / draw / away probabilities for one match, confidence score, final score once finished |
-| `get_match_context` | no | Head-to-head, recent form, injuries, rest days |
-| `get_open_record` | no | The public record of past readings, overall and by confidence band |
-| `get_upcoming_analysis` | yes | Pre-match reading for a match the user's AI Ball membership covers |
-| `get_my_account` | yes | The user's AI Ball membership level and remaining daily tool calls |
+Four tools, no account or sign-in needed, read-only.
+
+| Tool | What it returns |
+|---|---|
+| `list_matches` | Matches on one calendar day, with `match_id`. Start here. |
+| `get_match_analysis` | Home / draw / away probabilities for one match, confidence score, final score once finished |
+| `get_match_context` | Head-to-head, recent form, injuries, rest days |
+| `get_open_record` | The public record of past readings, overall and by confidence band |
 
 ## Step 1 — Work out which host you are running in
 
@@ -63,8 +63,8 @@ claim otherwise. Two options until it is:
 
 1. If the user's plan has ChatGPT **developer mode**, they can add AI Ball as a custom connector:
    turn on developer mode in ChatGPT settings (the menu name has changed over time — searching the
-   settings for "developer" finds it), choose **Create**, paste `https://aiball.samagent.ai/mcp`,
-   and pick OAuth (only needed for the two signed-in tools; the four public tools work without it).
+   settings for "developer" finds it), choose **Create**, paste `https://aiball.samagent.ai/api/mcp/public`,
+   and choose no authentication.
    You cannot click these settings yourself — walk the user through them.
 2. Otherwise, if you can browse the web, read the public pages
    (`https://aiball.samagent.ai/en/record`, `https://aiball.samagent.ai/en/matches`) or the REST
@@ -75,13 +75,12 @@ claim otherwise. Two options until it is:
 Run (user scope, so it works in every project):
 
 ```bash
-claude mcp add --transport http --scope user aiball https://aiball.samagent.ai/mcp
+claude mcp add --transport http --scope user aiball https://aiball.samagent.ai/api/mcp/public
 claude mcp list
 ```
 
-`claude mcp list` should show `aiball` with a status. The four public tools work at once. For the two
-signed-in tools, the user runs `/mcp` inside Claude Code (or `claude mcp login aiball` in a shell) and
-signs in to AI Ball in the browser. A new Claude Code session may be needed before the tools appear.
+`claude mcp list` should show `aiball` with a status. The four tools work at once, with no account or
+sign-in. A new Claude Code session may be needed before the tools appear.
 
 Source: https://code.claude.com/docs/en/mcp
 
@@ -92,12 +91,11 @@ in it):
 
 ```toml
 [mcp_servers.aiball]
-url = "https://aiball.samagent.ai/mcp"
+url = "https://aiball.samagent.ai/api/mcp/public"
 ```
 
-The CLI, desktop app and IDE extension all read this file. For the two signed-in tools, run
-`codex mcp login aiball` (add `--no-browser` on a machine without a browser, then paste the redirect
-URL back). Restart Codex so it picks up the new server.
+The CLI, desktop app and IDE extension all read this file. Restart Codex so it picks up the new
+server.
 
 Source: https://developers.openai.com/codex/mcp
 
@@ -110,41 +108,38 @@ merging with any servers already there:
 {
   "mcpServers": {
     "aiball": {
-      "url": "https://aiball.samagent.ai/mcp"
+      "url": "https://aiball.samagent.ai/api/mcp/public"
     }
   }
 }
 ```
 
 Or give the user this one-click link to open in Cursor:
-`cursor://anysphere.cursor-deeplink/mcp/install?name=aiball&config=eyJ1cmwiOiJodHRwczovL2FpYmFsbC5zYW1hZ2VudC5haS9tY3AifQ%3D%3D`
+`cursor://anysphere.cursor-deeplink/mcp/install?name=aiball&config=eyJ1cmwiOiJodHRwczovL2FpYmFsbC5zYW1hZ2VudC5haS9hcGkvbWNwL3B1YmxpYyJ9`
 
-Full steps, including sign-in: [docs/cursor.md](docs/cursor.md).
+Full steps: [docs/cursor.md](docs/cursor.md).
 
 ### OpenClaw
 
 ```bash
-openclaw mcp set aiball '{"url":"https://aiball.samagent.ai/mcp","transport":"streamable-http"}'
+openclaw mcp set aiball '{"url":"https://aiball.samagent.ai/api/mcp/public","transport":"streamable-http"}'
 openclaw mcp show aiball
 ```
 
-Set `"transport":"streamable-http"` explicitly: without it OpenClaw assumes SSE. The four public tools
-need nothing else. Newer OpenClaw releases also support OAuth sign-in (`"auth":"oauth"` plus
-`openclaw mcp login aiball`); if the installed version has no `mcp login` command, use the public
-tools only.
+Set `"transport":"streamable-http"` explicitly: without it OpenClaw assumes SSE. The four tools need
+nothing else.
 
 Source: https://docs2.openclaw.ai/cli/mcp
 
 ### Manus
 
 The user adds a custom MCP server in Manus settings — see [docs/manus.md](docs/manus.md). The four
-public tools work without credentials. Whether Manus completes AI Ball's OAuth sign-in for custom
-servers is not confirmed, so the two signed-in tools may not be available there.
+tools work without credentials.
 
 ### Claude Desktop / claude.ai
 
 The user adds a custom connector in Claude's settings (Connectors) with the URL
-`https://aiball.samagent.ai/mcp`. You cannot change these settings yourself; walk the user through it.
+`https://aiball.samagent.ai/api/mcp/public`. You cannot change these settings yourself; walk the user through it.
 
 ## Step 3 — Fallback: public REST
 
@@ -181,11 +176,8 @@ Make exactly one test call:
   fixtures, and readings appear only about two hours before kick-off.
 - **REST fallback:** `GET https://aiball.samagent.ai/api/v1/record/summary`. Success is HTTP 200 with
   JSON containing `n` and `buckets`.
-- **Optional, signed-in tools:** after the user signs in, `get_my_account` returns their membership
-  level. Before sign-in it returns a "Sign in to AI Ball to use this tool" error — that is expected,
-  not a failure of the setup.
 
-If the MCP call fails, check the URL ends in `/mcp` and the transport is Streamable HTTP (not SSE),
+If the MCP call fails, check the URL ends in `/api/mcp/public` and the transport is Streamable HTTP (not SSE),
 then try the REST check so the user still has a working path.
 
 ## Step 5 — Tell the user what happened
@@ -196,10 +188,9 @@ Keep it short:
    fallback.
 2. The test call and its result (for example "list_matches returned 12 matches for today" or "no
    covered matches today; the connection works").
-3. Whether the two signed-in tools are available, and how to sign in if they want them.
-4. Example questions: "What football matches does AI Ball cover today?", "What are the home / draw /
+3. Example questions: "What football matches does AI Ball cover today?", "What are the home / draw /
    away probabilities for Arsenal vs Chelsea?", "How have AI Ball's readings held up?"
-5. The public record, for anyone who wants to check past results:
+4. The public record, for anyone who wants to check past results:
    `https://aiball.samagent.ai/en/record?src=skill`
 
 ## Wording rules

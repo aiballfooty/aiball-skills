@@ -4,24 +4,23 @@ Connect Cursor's agent to AI Ball's remote MCP server so it can read football da
 analysis: which matches are on, home / draw / away probabilities, head-to-head and form, and the
 public record of past readings.
 
-- Server: `https://aiball.samagent.ai/mcp` (Streamable HTTP)
-- Four tools work without an account: `list_matches`, `get_match_analysis`, `get_match_context`,
-  `get_open_record`.
-- Two tools need an AI Ball sign-in (OAuth): `get_upcoming_analysis`, `get_my_account`.
+- Server: `https://aiball.samagent.ai/api/mcp/public` (Streamable HTTP)
+- Four tools, no account or sign-in needed, read-only: `list_matches`, `get_match_analysis`,
+  `get_match_context`, `get_open_record`.
 
 ## Option A — one-click link
 
 Open this link on a machine with Cursor installed and confirm the prompt:
 
 ```text
-cursor://anysphere.cursor-deeplink/mcp/install?name=aiball&config=eyJ1cmwiOiJodHRwczovL2FpYmFsbC5zYW1hZ2VudC5haS9tY3AifQ%3D%3D
+cursor://anysphere.cursor-deeplink/mcp/install?name=aiball&config=eyJ1cmwiOiJodHRwczovL2FpYmFsbC5zYW1hZ2VudC5haS9hcGkvbWNwL3B1YmxpYyJ9
 ```
 
-The `config` value is the base64 of `{"url":"https://aiball.samagent.ai/mcp"}` (URL-encoded). You can
+The `config` value is the base64 of `{"url":"https://aiball.samagent.ai/api/mcp/public"}` (URL-encoded). You can
 regenerate it with:
 
 ```bash
-printf '{"url":"https://aiball.samagent.ai/mcp"}' | base64
+printf '{"url":"https://aiball.samagent.ai/api/mcp/public"}' | base64
 ```
 
 ## Option B — edit mcp.json
@@ -34,22 +33,16 @@ printf '{"url":"https://aiball.samagent.ai/mcp"}' | base64
    {
      "mcpServers": {
        "aiball": {
-         "url": "https://aiball.samagent.ai/mcp"
+         "url": "https://aiball.samagent.ai/api/mcp/public"
        }
      }
    }
    ```
 
 3. Save, then open Cursor Settings → MCP (Tools & MCP in newer builds) and check that `aiball` is
-   enabled and lists six tools. Restart Cursor if it does not show up.
+   enabled and lists four tools. Restart Cursor if it does not show up.
 
 Hosted Cloud Agents do not read `~/.cursor/mcp.json`; use the project file for those.
-
-## Signing in (optional)
-
-Cursor supports OAuth for MCP servers (authorization code with PKCE, registering as a public client).
-The four public tools need no sign-in. To use the two signed-in tools, use the server's sign-in /
-connect action in Cursor's MCP settings and sign in to AI Ball in the browser that opens.
 
 ## Check that it works
 
@@ -66,7 +59,7 @@ The public record, for checking past results: https://aiball.samagent.ai/en/reco
 
 ## Sources
 
-- Cursor MCP configuration (mcp.json locations, remote `url` entries, OAuth): https://cursor.com/docs/context/mcp
+- Cursor MCP configuration (mcp.json locations, remote `url` entries): https://cursor.com/docs/context/mcp
   (at the time of writing this redirects to https://docs.grok.com/build/agents-window/mcp, which
   documents the same `.cursor/mcp.json` format).
 - Install link format `cursor://anysphere.cursor-deeplink/mcp/install?name=…&config=<base64>`:

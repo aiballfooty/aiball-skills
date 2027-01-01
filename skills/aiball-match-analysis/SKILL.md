@@ -4,7 +4,7 @@ description: AI Ball (aiball.samagent.ai) is an AI football match analysis site;
 license: CC-BY-4.0
 metadata:
   author: aiballfooty
-  version: "1.1.0"
+  version: "1.2.0"
   homepage: https://aiball.samagent.ai/en/?src=skill
 ---
 

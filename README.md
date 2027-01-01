@@ -37,6 +37,12 @@ sign-in through OAuth (`get_upcoming_analysis`, `get_my_account`). In Claude Cod
 claude mcp add --transport http --scope user aiball https://aiball.samagent.ai/mcp
 ```
 
+**Gemini CLI:** this repository is also a Gemini CLI extension (it bundles the same skill):
+
+```bash
+gemini extensions install https://github.com/aiballfooty/aiball-skills
+```
+
 An AI Ball app is not listed in the ChatGPT app directory yet.
 
 ### Install the skill

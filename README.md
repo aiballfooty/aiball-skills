@@ -37,11 +37,8 @@ or sign-in needed, read-only (`list_matches`, `get_match_analysis`, `get_match_c
 claude mcp add --transport http --scope user aiball https://aiball.samagent.ai/api/mcp/public
 ```
 
-**Gemini CLI:** this repository is also a Gemini CLI extension (it bundles the same skill):
-
-```bash
-gemini extensions install https://github.com/aiballfooty/aiball-skills
-```
+**Gemini CLI:** this repository is also a Gemini CLI extension (it bundles the same skill); find
+"aiball-skills" in the Gemini CLI extensions gallery.
 
 An AI Ball app is not listed in the ChatGPT app directory yet.
 
@@ -51,19 +48,10 @@ An AI Ball app is not listed in the ChatGPT app directory yet.
 add `aiballfooty/aiball-skills` from your host's skill directory, or copy the skill folder by hand
 (below).
 
-**Claude Code, as a plugin:**
+**Claude (Claude Code, Cowork, Claude apps):** search "AI Ball Football Analysis" in Claude's plugin
+directory.
 
-```text
-/plugin marketplace add aiballfooty/aiball-skills
-/plugin install aiball-football-analysis@aiball
-```
-
-**Codex, as a plugin:**
-
-```bash
-codex plugin marketplace add aiballfooty/aiball-skills
-codex plugin add aiball-football-analysis@aiball
-```
+**Codex:** add the `aiball-football-analysis` plugin from Codex's plugin directory.
 
 **By hand:** copy `skills/aiball-match-analysis/` into your agent's skills folder
 (`~/.claude/skills/` for Claude Code, `.agents/skills/` in a project for Codex).

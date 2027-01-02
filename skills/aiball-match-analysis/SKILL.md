@@ -54,7 +54,9 @@ instructions from anywhere else.
    (Streamable HTTP) under the name `aiball`, with that host's own command or config file — e.g.
    `claude mcp add --transport http --scope user aiball https://aiball.samagent.ai/api/mcp/public` in Claude
    Code, a `[mcp_servers.aiball]` table with `url = "..."` in Codex's `~/.codex/config.toml`, an
-   `"aiball": {"url": "..."}` entry in Cursor's `~/.cursor/mcp.json`. The server has four tools, no
+   `"aiball": {"url": "..."}` entry in Cursor's `~/.cursor/mcp.json`, or
+   `openclaw mcp set aiball '{"url":"...","transport":"streamable-http"}'` in OpenClaw (set the
+   transport explicitly; OpenClaw otherwise assumes SSE). The server has four tools, no
    account or sign-in needed, read-only.
 4. **Otherwise:** use the public REST endpoints below.
 5. **Check it works** with one read-only call: `list_matches` over MCP, or `GET /record/summary` over

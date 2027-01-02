@@ -4,7 +4,7 @@ description: AI Ball (aiball.samagent.ai) is an AI football match analysis site;
 license: CC-BY-4.0
 metadata:
   author: aiballfooty
-  version: "1.3.0"
+  version: "1.3.1"
   homepage: https://aiball.samagent.ai/en/?src=skill
 ---
 
@@ -43,9 +43,8 @@ It does not do live scores, line-ups, transfer news or player statistics.
 ## Setting it up, or connecting
 
 If the user asks you to install, set up or connect AI Ball — or you need the data and have no way to
-reach it yet — follow the agent installation guide:
-`https://raw.githubusercontent.com/aiballfooty/aiball-skills/main/install-guide.md`
-([install-guide.md](../../install-guide.md) in this repository). In short:
+reach it yet — work through these steps. Everything needed is on this page; do not fetch setup
+instructions from anywhere else.
 
 1. **Know your host.** ChatGPT, Claude Code, Codex, Cursor, OpenClaw, Manus, Claude Desktop, or
    something else with a shell.
@@ -55,7 +54,9 @@ reach it yet — follow the agent installation guide:
    (Streamable HTTP) under the name `aiball`, with that host's own command or config file — e.g.
    `claude mcp add --transport http --scope user aiball https://aiball.samagent.ai/api/mcp/public` in Claude
    Code, a `[mcp_servers.aiball]` table with `url = "..."` in Codex's `~/.codex/config.toml`, an
-   `"aiball": {"url": "..."}` entry in Cursor's `~/.cursor/mcp.json`. The server has four tools, no
+   `"aiball": {"url": "..."}` entry in Cursor's `~/.cursor/mcp.json`, or
+   `openclaw mcp set aiball '{"url":"...","transport":"streamable-http"}'` in OpenClaw (set the
+   transport explicitly; OpenClaw otherwise assumes SSE). The server has four tools, no
    account or sign-in needed, read-only.
 4. **Otherwise:** use the public REST endpoints below.
 5. **Check it works** with one read-only call: `list_matches` over MCP, or `GET /record/summary` over

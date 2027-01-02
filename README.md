@@ -1,6 +1,6 @@
 # AI Ball — football match analysis skill
 
-[![Install](https://img.shields.io/badge/Install-npx_skills_add_aiballfooty%2Faiball--skills-2F8CFF?style=for-the-badge&logo=github&logoColor=white)](#install)
+[![Install](https://img.shields.io/badge/Install-AI_Ball_skill-2F8CFF?style=for-the-badge&logo=github&logoColor=white)](#install)
 [![Telegram](https://img.shields.io/badge/Telegram-t.me%2Faiballfooty-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/aiballfooty)
 
 > [!TIP]
@@ -19,14 +19,14 @@ It reads AI Ball's public, read-only JSON endpoints. No account, no API key, not
 ## Install
 
 **One prompt, any agent.** Paste this into Claude Code, Codex, Cursor, OpenClaw, Manus or another
-agent. It works out which host it is in, connects AI Ball's remote MCP server with that host's own
-config (or falls back to the public REST endpoints), and makes one read-only test call:
+agent. It connects AI Ball's remote MCP server with that host's own config (or falls back to the
+public REST endpoints) and makes one read-only test call:
 
 ```text
-Set up AI Ball football data for me by following https://raw.githubusercontent.com/aiballfooty/aiball-skills/main/install-guide.md
+Set up AI Ball football data for me: add the remote MCP server https://aiball.samagent.ai/api/mcp/public (Streamable HTTP, name "aiball") with this host's own config, or use the read-only REST API at https://aiball.samagent.ai/api/v1 if you can't; then call list_matches once to check it works.
 ```
 
-The guide itself: [install-guide.md](install-guide.md). Host-specific pages:
+Step-by-step setup for agents: [install-guide.md](install-guide.md). Host-specific pages:
 [Cursor](docs/cursor.md) · [Manus](docs/manus.md).
 
 **Remote MCP server:** `https://aiball.samagent.ai/api/mcp/public` (Streamable HTTP). Four tools, no account
@@ -37,35 +37,21 @@ or sign-in needed, read-only (`list_matches`, `get_match_analysis`, `get_match_c
 claude mcp add --transport http --scope user aiball https://aiball.samagent.ai/api/mcp/public
 ```
 
-**Gemini CLI:** this repository is also a Gemini CLI extension (it bundles the same skill):
-
-```bash
-gemini extensions install https://github.com/aiballfooty/aiball-skills
-```
+**Gemini CLI:** this repository is also a Gemini CLI extension (it bundles the same skill); find
+"aiball-skills" in the Gemini CLI extensions gallery.
 
 An AI Ball app is not listed in the ChatGPT app directory yet.
 
 ### Install the skill
 
 **Any agent that supports skills** (Claude Code, Codex, Cursor, Gemini CLI, Copilot and others):
+add `aiballfooty/aiball-skills` from your host's skill directory, or copy the skill folder by hand
+(below).
 
-```bash
-npx skills add aiballfooty/aiball-skills
-```
+**Claude (Claude Code, Cowork, Claude apps):** search "AI Ball Football Analysis" in Claude's plugin
+directory.
 
-**Claude Code, as a plugin:**
-
-```text
-/plugin marketplace add aiballfooty/aiball-skills
-/plugin install aiball-football-analysis@aiball
-```
-
-**Codex, as a plugin:**
-
-```bash
-codex plugin marketplace add aiballfooty/aiball-skills
-codex plugin add aiball-football-analysis@aiball
-```
+**Codex:** add the `aiball-football-analysis` plugin from Codex's plugin directory.
 
 **By hand:** copy `skills/aiball-match-analysis/` into your agent's skills folder
 (`~/.claude/skills/` for Claude Code, `.agents/skills/` in a project for Codex).

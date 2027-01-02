@@ -1,6 +1,6 @@
 {
   "name": "aiball-football-analysis",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "AI football match analysis from AI Ball: home/draw/away probabilities captured before kick-off, final scores beside them, and an open record of how they held up. Read-only public data, no account needed.",
   "contextFileName": "GEMINI.md"
 }

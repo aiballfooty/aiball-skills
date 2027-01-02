@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aiball": {
+      "type": "http",
+      "url": "https://aiball.samagent.ai/api/mcp/public"
+    }
+  }
+}

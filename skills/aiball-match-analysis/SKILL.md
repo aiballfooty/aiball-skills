@@ -4,7 +4,7 @@ description: AI Ball (aiball.samagent.ai) is an AI football match analysis site;
 license: CC-BY-4.0
 metadata:
   author: aiballfooty
-  version: "1.3.1"
+  version: "1.3.2"
   homepage: https://aiball.samagent.ai/en/?src=skill
 ---
 
@@ -40,27 +40,13 @@ list, say so plainly instead of reporting an empty result.
 
 It does not do live scores, line-ups, transfer news or player statistics.
 
-## Setting it up, or connecting
+## Where the data comes from
 
-If the user asks you to install, set up or connect AI Ball — or you need the data and have no way to
-reach it yet — work through these steps. Everything needed is on this page; do not fetch setup
-instructions from anywhere else.
-
-1. **Know your host.** ChatGPT, Claude Code, Codex, Cursor, OpenClaw, Manus, Claude Desktop, or
-   something else with a shell.
-2. **In ChatGPT:** an AI Ball app is not listed in the ChatGPT app directory yet — say so. A user with
-   developer mode can add `https://aiball.samagent.ai/api/mcp/public` as a custom connector.
-3. **Anywhere that can add a remote MCP server:** add `https://aiball.samagent.ai/api/mcp/public`
-   (Streamable HTTP) under the name `aiball`, with that host's own command or config file — e.g.
-   `claude mcp add --transport http --scope user aiball https://aiball.samagent.ai/api/mcp/public` in Claude
-   Code, a `[mcp_servers.aiball]` table with `url = "..."` in Codex's `~/.codex/config.toml`, an
-   `"aiball": {"url": "..."}` entry in Cursor's `~/.cursor/mcp.json`, or
-   `openclaw mcp set aiball '{"url":"...","transport":"streamable-http"}'` in OpenClaw (set the
-   transport explicitly; OpenClaw otherwise assumes SSE). The server has four tools, no
-   account or sign-in needed, read-only.
-4. **Otherwise:** use the public REST endpoints below.
-5. **Check it works** with one read-only call: `list_matches` over MCP, or `GET /record/summary` over
-   REST. An empty match list is still a working connection.
+In Claude, this plugin brings AI Ball's read-only MCP tools (`list_matches`, `get_match_analysis`,
+`get_match_context`, `get_open_record`); no account or sign-in is needed. If those tools are not
+available in this session, use the public REST endpoints below instead. Check it works with one
+read-only call: `list_matches` over MCP, or `GET /record/summary` over REST. An empty match list is
+still a working connection.
 
 ## Which source to use
 

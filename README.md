@@ -18,43 +18,18 @@ It reads AI Ball's public, read-only JSON endpoints. No account, no API key, not
 
 ## Install
 
-**One prompt, any agent.** Paste this into Claude Code, Codex, Cursor, OpenClaw, Manus or another
-agent. It connects AI Ball's remote MCP server with that host's own config (or falls back to the
-public REST endpoints) and makes one read-only test call:
-
-```text
-Set up AI Ball football data for me: add the remote MCP server https://aiball.samagent.ai/api/mcp/public (Streamable HTTP, name "aiball") with this host's own config, or use the read-only REST API at https://aiball.samagent.ai/api/v1 if you can't; then call list_matches once to check it works.
-```
-
-Step-by-step setup for agents: [install-guide.md](install-guide.md). Host-specific pages:
-[Cursor](docs/cursor.md) · [Manus](docs/manus.md).
-
-**Remote MCP server:** `https://aiball.samagent.ai/api/mcp/public` (Streamable HTTP). Four tools, no account
-or sign-in needed, read-only (`list_matches`, `get_match_analysis`, `get_match_context`,
-`get_open_record`). In Claude Code:
-
-```bash
-claude mcp add --transport http --scope user aiball https://aiball.samagent.ai/api/mcp/public
-```
-
-**Gemini CLI:** this repository is also a Gemini CLI extension (it bundles the same skill); find
-"aiball-skills" in the Gemini CLI extensions gallery.
-
-An AI Ball app is not listed in the ChatGPT app directory yet.
-
-### Install the skill
-
-**Any agent that supports skills** (Claude Code, Codex, Cursor, Gemini CLI, Copilot and others):
-add `aiballfooty/aiball-skills` from your host's skill directory, or copy the skill folder by hand
-(below).
-
 **Claude (Claude Code, Cowork, Claude apps):** search "AI Ball Football Analysis" in Claude's plugin
-directory.
+directory. The plugin brings the skill and AI Ball's read-only data tools (`list_matches`,
+`get_match_analysis`, `get_match_context`, `get_open_record`); no account or sign-in.
+
+**Gemini CLI:** this repository is also a Gemini CLI extension with the same skill and tools.
 
 **Codex:** add the `aiball-football-analysis` plugin from Codex's plugin directory.
 
-**By hand:** copy `skills/aiball-match-analysis/` into your agent's skills folder
-(`~/.claude/skills/` for Claude Code, `.agents/skills/` in a project for Codex).
+**Other agents that support skills:** add `aiballfooty/aiball-skills` from your host's skill
+directory, or copy `skills/aiball-match-analysis/` into your agent's skills folder by hand
+(`~/.claude/skills/` for Claude Code, `.agents/skills/` in a project for Codex). Without the data
+tools, the skill reads the public REST endpoints.
 
 ## What to ask
 
@@ -77,14 +52,14 @@ directory.
 ## Data and privacy
 
 The skill only sends plain GET requests to `https://aiball.samagent.ai/api/v1/record/…`, or read-only
-calls to the MCP server at `https://aiball.samagent.ai/api/mcp/public` if you connected it — the same data
+calls to AI Ball's data tools when the plugin provides them — the same data
 shown on the [open record page](https://aiball.samagent.ai/en/record?src=gh). It sends no personal
 information. The site's privacy policy: https://aiball.samagent.ai/en/privacy
 
 ## Repository contents
 
-This repository contains documentation only: the skill's instructions (`SKILL.md`), an API reference,
-the agent installation guide, host setup pages and plugin metadata. AI Ball's models and data stay on its own servers.
+This repository contains documentation only: the skill's instructions (`SKILL.md`), an API reference
+and plugin metadata. AI Ball's models and data stay on its own servers.
 
 ## Related
 

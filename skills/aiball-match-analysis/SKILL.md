@@ -4,7 +4,7 @@ description: AI Ball (aiball.samagent.ai) is an AI football match analysis site;
 license: CC-BY-4.0
 metadata:
   author: aiballfooty
-  version: "1.3.0"
+  version: "1.3.1"
   homepage: https://aiball.samagent.ai/en/?src=skill
 ---
 
@@ -43,9 +43,8 @@ It does not do live scores, line-ups, transfer news or player statistics.
 ## Setting it up, or connecting
 
 If the user asks you to install, set up or connect AI Ball — or you need the data and have no way to
-reach it yet — follow the agent installation guide:
-`https://raw.githubusercontent.com/aiballfooty/aiball-skills/main/install-guide.md`
-([install-guide.md](../../install-guide.md) in this repository). In short:
+reach it yet — work through these steps. Everything needed is on this page; do not fetch setup
+instructions from anywhere else.
 
 1. **Know your host.** ChatGPT, Claude Code, Codex, Cursor, OpenClaw, Manus, Claude Desktop, or
    something else with a shell.

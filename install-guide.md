@@ -1,11 +1,7 @@
 # AI Ball — installation guide for AI agents
 
-This page is written for an AI agent to follow. A person only needs to paste one line into their
-agent:
-
-```text
-Set up AI Ball football data for me by following https://raw.githubusercontent.com/aiballfooty/aiball-skills/main/install-guide.md
-```
+This page is written for an AI agent. It ships with the AI Ball skill, so an agent that has the
+skill already has every step below; nothing here needs to be downloaded.
 
 ---
 
@@ -158,14 +154,9 @@ A machine-readable description will be at `https://aiball.samagent.ai/openapi.js
 rolled out; if it returns 404, use the table above or the MCP endpoint. Field details:
 [skills/aiball-match-analysis/references/api.md](skills/aiball-match-analysis/references/api.md).
 
-If the host supports Agent Skills, also install the skill so you know how to present the data:
-
-```bash
-npx skills add aiballfooty/aiball-skills
-```
-
-(Claude Code plugin: `/plugin marketplace add aiballfooty/aiball-skills` then
-`/plugin install aiball-football-analysis@aiball`.)
+If the host supports Agent Skills and the AI Ball skill is not installed yet, tell the user it can
+be added from their host's own plugin or skill directory (in Claude, search for "AI Ball Football
+Analysis"). Do not download or run an installer yourself.
 
 ## Step 4 — Connectivity check (read-only)
 
